@@ -147,6 +147,10 @@ importers:
       uuid:
         specifier: ^14.0.1
         version: 14.0.3
+    optionalDependencies:
+      lightningcss-linux-x64-gnu:
+        specifier: 1.33.0
+        version: 1.33.0
 
 packages:
 
