@@ -16,6 +16,7 @@ export const auth = betterAuth({
   }),
   emailAndPassword: {
     enabled: true,
+    disableSignUp:true
   },
   session: {
     expiresIn: 60 * 60 * 24 * 7, // 7 days
@@ -31,7 +32,9 @@ export const auth = betterAuth({
     },
   },
   plugins: [
-    openAPI(),
+    openAPI({
+      path: "/api/auth/reference/_m/blueprint",
+    }),
     admin({
       defaultRole: "gate_staff",
       adminRoles: ["admin"],

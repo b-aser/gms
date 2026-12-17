@@ -3,7 +3,7 @@ import { guests } from "@/db/schema";
 import { desc } from "drizzle-orm";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { UserPlus, Users } from "lucide-react";
+import { Printer, UserPlus, Users } from "lucide-react";
 import ImportButton from "@/components/import-button";
 import GuestTable from "@/components/guest-table";
 import ExportButton from "@/components/export-button";
@@ -44,9 +44,21 @@ export default async function AdminPage() {
             Manage wedding guest list and invitations
           </p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 flex-wrap">
           <ExportButton />
           <ImportButton />
+          <Button asChild variant="outline">
+            <Link href="/admin/print-all">
+              <Printer className="h-4 w-4 mr-2" />
+              Print All
+            </Link>
+          </Button>
+          <Button asChild variant="outline">
+            <Link href="/admin/print-all?filter=pending">
+              <Printer className="h-4 w-4 mr-2" />
+              Print Pending
+            </Link>
+          </Button>
           <Button asChild>
             <Link href="/admin/guests/new">
               <UserPlus className="h-4 w-4 mr-2" />

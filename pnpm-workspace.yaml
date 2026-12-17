@@ -1,3 +1,4 @@
-ignoredBuiltDependencies:
-  - sharp
-  - unrs-resolver
+allowBuilds:
+  better-auth-studio: true
+  esbuild: true
+  sharp: true
